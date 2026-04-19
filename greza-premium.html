@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Greza s.r.o. — Stavební Řezivo & Střechy Prostějov</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #366b00;
+    --primary-dark: #234800;
+    --primary-light: #4d9400;
+    --accent: #7cda24;
+    --accent-dim: #5fb51a;
+    --secondary: #6f5956;
+    --surface: #fafaf3;
+    --surface-low: #f4f4ed;
+    --surface-container: #eeeee7;
+    --surface-high: #e8e9e2;
+    --surface-highest: #e3e3dc;
+    --on-surface: #1a1c18;
+    --on-surface-var: #404a36;
+    --outline: #707b64;
+    --outline-var: #bfcab1;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--surface);
+    color: var(--on-surface);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 48px;
+    height: 72px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(250,250,243,0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(191,202,177,0.2);
+    transition: background 0.3s;
+  }
+  .nav-logo {
+    font-size: 1.4rem; font-weight: 900; letter-spacing: -0.04em;
+    color: var(--on-surface); text-decoration: none;
+  }
+  .nav-logo span { color: var(--primary); }
+  .nav-links { display: flex; gap: 40px; align-items: center; }
+  .nav-links a {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--on-surface-var); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+  .nav-links a.active { border-bottom: 2px solid var(--primary); padding-bottom: 2px; }
+  .nav-cta {
+    background: var(--primary);
+    color: #fff; border: none; cursor: pointer;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.7rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+    padding: 11px 28px;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #0d1a08 0%, #1e3310 40%, #2a4a18 100%);
+  }
+  /* Texture overlay */
+  .hero-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+    opacity: 0.6;
+  }
+  .hero-img {
+    position: absolute; inset: 0;
+    background: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA5iky91YvNr_F5ZIlirrlyiqCm4-jsmZ10XlNOp-uwXrKYdWB18CKhqBqJJ_EgaG5-AEO7m6WrGLGXX4JbfFcxtt4QEPVHpr6D7p7opOOUR4HdYY05gymQFLfa72RW7pDgsJW-AR-raoZuD5PHanCkXxJcU4ImbBM71uYcfc5LefRdjVlYQSnqEPj4BZj-fADY981LG6XjJLkU8DEeLTh15khn0O7N0onbes6GtT_4ENW0bf3NO3xerwu3-WNjAbRc7XVKH4SB-Uad') center/cover no-repeat;
+    opacity: 0.22;
+  }
+  .hero-gradient {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(13,26,8,0.96) 0%, rgba(13,26,8,0.7) 50%, rgba(13,26,8,0.2) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1280px; margin: 0 auto; padding: 120px 64px 80px;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-bottom: 32px;
+  }
+  .hero-eyebrow-line {
+    width: 32px; height: 1px; background: var(--accent);
+  }
+  .hero-eyebrow-text {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .hero h1 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 600; line-height: 1.06;
+    color: #fff;
+    max-width: 700px;
+    margin-bottom: 32px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em { font-style: italic; color: rgba(124,218,36,0.9); }
+  .hero-sub {
+    font-size: 1.1rem; font-weight: 300; line-height: 1.7;
+    color: rgba(255,255,255,0.65);
+    max-width: 480px; margin-bottom: 52px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, var(--primary-light), var(--primary));
+    color: #fff; border: none; cursor: pointer;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 18px 36px; border-radius: 2px;
+    box-shadow: 0 8px 32px rgba(54,107,0,0.35);
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(54,107,0,0.45); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent;
+    color: rgba(255,255,255,0.85); border: 1px solid rgba(255,255,255,0.25); cursor: pointer;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 18px 36px; border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.5); }
+
+  /* Hero stats strip */
+  .hero-stats {
+    position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+    max-width: 1280px; margin: 0 auto;
+    padding: 0 64px;
+  }
+  .hero-stats-inner {
+    display: flex; gap: 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    background: rgba(13,26,8,0.6);
+    backdrop-filter: blur(12px);
+  }
+  .stat {
+    flex: 1; padding: 28px 36px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Lora', serif;
+    font-size: 2.2rem; font-weight: 600;
+    color: var(--accent); line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+
+  /* ─── SECTION COMMON ─── */
+  .section { padding: 120px 64px; max-width: 1280px; margin: 0 auto; }
+  .section-full { padding: 120px 0; }
+  .section-full .section-inner { max-width: 1280px; margin: 0 auto; padding: 0 64px; }
+
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; margin-bottom: 20px;
+  }
+  .section-eyebrow-line { width: 24px; height: 1px; background: var(--primary); }
+  .section-eyebrow-text {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--primary);
+  }
+  h2.display {
+    font-family: 'Lora', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 600; line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--on-surface);
+  }
+  h2.display em { font-style: italic; color: var(--primary); }
+
+  /* ─── SERVICES BENTO ─── */
+  .bento { background: var(--surface-low); }
+  .bento-inner { max-width: 1280px; margin: 0 auto; padding: 120px 64px; }
+  .bento-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; gap: 32px; }
+  .bento-header-right {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--primary); text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+    white-space: nowrap;
+    transition: gap 0.2s;
+  }
+  .bento-header-right:hover { gap: 16px; }
+  .bento-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 480px 280px; gap: 20px; }
+  .bento-card {
+    position: relative; overflow: hidden; border-radius: 4px;
+    cursor: pointer;
+  }
+  .bento-card-main { grid-column: 1; grid-row: 1; }
+  .bento-card-secondary { grid-column: 2; grid-row: 1; }
+  .bento-card-sm1 { grid-column: 1; grid-row: 2; }
+  .bento-card-sm2 { grid-column: 2; grid-row: 2; }
+  .bento-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .bento-card:hover img { transform: scale(1.06); }
+  .bento-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,18,6,0.92) 0%, rgba(10,18,6,0.3) 50%, transparent 100%);
+  }
+  .bento-content {
+    position: absolute; bottom: 0; left: 0; right: 0; padding: 36px 40px;
+  }
+  .bento-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .chip {
+    display: inline-block;
+    background: rgba(124,218,36,0.15);
+    border: 1px solid rgba(124,218,36,0.3);
+    color: var(--accent);
+    font-size: 0.62rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 2px;
+  }
+  .bento-content h3 {
+    font-family: 'Lora', serif;
+    font-size: 2rem; font-weight: 600;
+    color: #fff; margin-bottom: 10px;
+  }
+  .bento-card-secondary .bento-content h3,
+  .bento-card-sm1 .bento-content h3,
+  .bento-card-sm2 .bento-content h3 { font-size: 1.4rem; }
+  .bento-content p { font-size: 0.9rem; color: rgba(255,255,255,0.65); line-height: 1.6; max-width: 360px; }
+  .bento-cta {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
+    background: rgba(255,255,255,0.1); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff; padding: 10px 20px; border-radius: 2px;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .bento-cta:hover { background: rgba(255,255,255,0.2); }
+
+  /* ─── WHY US ─── */
+  .why { background: var(--surface); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .why-text h2 { margin-bottom: 40px; }
+  .why-features { display: flex; flex-direction: column; gap: 40px; }
+  .feature-item { display: flex; gap: 24px; }
+  .feature-icon {
+    width: 52px; height: 52px; border-radius: 2px;
+    background: var(--surface-container);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.4rem;
+  }
+  .feature-item h4 { font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; color: var(--on-surface); }
+  .feature-item p { font-size: 0.9rem; line-height: 1.7; color: var(--on-surface-var); }
+  .why-visual { position: relative; }
+  .metrics-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .metric-card {
+    padding: 36px 32px; border-radius: 4px;
+    background: var(--surface-low);
+  }
+  .metric-card.accent-card { background: var(--primary); }
+  .metric-card.dark-card { background: var(--on-surface); }
+  .metric-num {
+    font-family: 'Lora', serif;
+    font-size: 3rem; font-weight: 600; line-height: 1;
+    color: var(--primary); margin-bottom: 8px;
+  }
+  .metric-card.accent-card .metric-num { color: var(--accent); }
+  .metric-card.dark-card .metric-num { color: #fff; }
+  .metric-label {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--outline);
+  }
+  .metric-card.accent-card .metric-label { color: rgba(255,255,255,0.6); }
+  .metric-card.dark-card .metric-label { color: rgba(255,255,255,0.45); }
+  .metrics-stack > :nth-child(2) { margin-top: 32px; }
+  .metrics-stack > :nth-child(4) { margin-top: -32px; }
+
+  /* ─── PRODUCTS / PRICELIST ─── */
+  .products { background: var(--surface-low); padding: 120px 0; }
+  .products-inner { max-width: 1280px; margin: 0 auto; padding: 0 64px; }
+  .products-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; }
+  .table-wrap { border-radius: 4px; overflow: hidden; border: 1px solid var(--outline-var); }
+  table { width: 100%; border-collapse: collapse; }
+  thead { background: var(--on-surface); }
+  thead th {
+    padding: 18px 24px; text-align: left;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+  }
+  tbody tr { background: var(--surface); border-bottom: 1px solid var(--surface-container); transition: background 0.15s; }
+  tbody tr:hover { background: var(--surface-low); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody td { padding: 18px 24px; font-size: 0.9rem; color: var(--on-surface-var); }
+  tbody td:first-child { font-weight: 700; color: var(--on-surface); }
+  .price-cell { font-weight: 800; color: var(--primary); font-size: 1rem; }
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 2px;
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .badge-green { background: rgba(54,107,0,0.1); color: var(--primary); }
+  .badge-warm { background: rgba(111,89,86,0.1); color: var(--secondary); }
+
+  /* ─── PROCESS ─── */
+  .process { background: var(--surface); }
+  .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 72px; position: relative; }
+  .process-steps::before {
+    content: '';
+    position: absolute; top: 28px; left: 10%; right: 10%;
+    height: 1px; background: var(--outline-var);
+  }
+  .process-step { padding: 0 24px; position: relative; }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--surface-low);
+    border: 1px solid var(--outline-var);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Lora', serif;
+    font-size: 1.2rem; font-weight: 600; color: var(--primary);
+    margin-bottom: 28px; position: relative; z-index: 1;
+  }
+  .process-step:first-child .step-num { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .step-title { font-size: 1rem; font-weight: 800; color: var(--on-surface); margin-bottom: 12px; }
+  .step-desc { font-size: 0.88rem; line-height: 1.7; color: var(--on-surface-var); }
+
+  /* ─── CTA BAND ─── */
+  .cta-band {
+    position: relative; overflow: hidden;
+    margin: 0 64px;
+    border-radius: 4px;
+  }
+  .cta-bg {
+    position: absolute; inset: 0;
+    background: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCICUqrVKbNwbWqQxOcHiBjAc-ICgCeqmpoQSR6Ib-ml9sc5dwiOtujwQcxN3k13AMkIjOnbFRt-u1pUevwjlzusjCLt2HR88-dZ7JdoqHjf2B_n6T8idNSmsW2O6hVV-m7EVZxmHK1KEnopeWSx0qsrbmm_8aq7ikfPyo7R5Fmc53ge7W0_p94Eb9TkTFK8tjJfbgStQxdxydwEgzXKpkMEsZm4zegcEKDDAkWqVhwqMlO9OdLRePvtqltt9E5mvoqRTCkTnrIv5pT') center/cover no-repeat;
+    filter: brightness(0.3) saturate(0.6);
+  }
+  .cta-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(54,107,0,0.88) 0%, rgba(35,72,0,0.7) 100%);
+  }
+  .cta-content {
+    position: relative; z-index: 1;
+    padding: 100px 80px;
+    display: flex; align-items: center; justify-content: space-between; gap: 48px;
+  }
+  .cta-text { max-width: 560px; }
+  .cta-text h2 {
+    font-family: 'Lora', serif;
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    font-weight: 600; color: #fff; margin-bottom: 16px; line-height: 1.2;
+  }
+  .cta-text p { font-size: 1rem; color: rgba(255,255,255,0.7); line-height: 1.7; }
+  .cta-actions { display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; }
+  .btn-white {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #fff; color: var(--primary); border: none; cursor: pointer;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 18px 36px; border-radius: 2px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .btn-white:hover { background: var(--accent); color: #fff; transform: translateY(-2px); }
+  .btn-outline-white {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent; color: rgba(255,255,255,0.85);
+    border: 1px solid rgba(255,255,255,0.3); cursor: pointer;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 18px 36px; border-radius: 2px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .btn-outline-white:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.6); }
+
+  /* ─── FOOTER ─── */
+  footer { background: var(--on-surface); padding: 80px 64px 40px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 64px; max-width: 1280px; margin: 0 auto; }
+  .footer-brand-name {
+    font-size: 1.3rem; font-weight: 900; color: #fff; letter-spacing: -0.04em; margin-bottom: 16px;
+  }
+  .footer-brand-name span { color: var(--accent); }
+  .footer-tagline { font-size: 0.88rem; color: rgba(255,255,255,0.4); line-height: 1.7; margin-bottom: 28px; }
+  .footer-contacts { display: flex; flex-direction: column; gap: 8px; }
+  .footer-contact-item { font-size: 0.88rem; color: rgba(255,255,255,0.6); }
+  .footer-contact-item strong { color: #fff; font-weight: 700; }
+  .footer-col-title {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(255,255,255,0.3); margin-bottom: 24px;
+  }
+  .footer-links { display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a {
+    font-size: 0.88rem; color: rgba(255,255,255,0.5); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+  .footer-address { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.9; }
+  .footer-bottom {
+    max-width: 1280px; margin: 60px auto 0;
+    padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.75rem; color: rgba(255,255,255,0.25);
+  }
+  .footer-bottom a { color: rgba(255,255,255,0.35); text-decoration: none; transition: color 0.2s; }
+  .footer-bottom a:hover { color: rgba(255,255,255,0.6); }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ─── MOBILE MENU ─── */
+  .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--on-surface); margin: 5px 0; transition: all 0.3s; }
+  .mobile-nav {
+    display: none; position: fixed; inset: 0; z-index: 99;
+    background: rgba(250,250,243,0.97); backdrop-filter: blur(16px);
+    flex-direction: column; align-items: center; justify-content: center; gap: 40px;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    font-size: 1.5rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--on-surface); text-decoration: none; transition: color 0.2s;
+  }
+  .mobile-nav a:hover { color: var(--primary); }
+  .mobile-close {
+    position: absolute; top: 24px; right: 24px;
+    background: none; border: none; cursor: pointer;
+    font-size: 1.4rem; color: var(--on-surface);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1100px) {
+    nav { padding: 0 32px; }
+    .nav-links { display: none; }
+    .hamburger { display: block; }
+    .hero-content, .section { padding-left: 32px; padding-right: 32px; }
+    .hero-stats { padding: 0 32px; }
+    .bento-inner, .products-inner, .section-full .section-inner { padding: 80px 32px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    footer { padding: 64px 32px 32px; }
+    .footer-bottom { padding: 0 0 0; margin-top: 40px; }
+    .cta-band { margin: 0 32px; }
+    .cta-content { flex-direction: column; padding: 64px 48px; }
+    .bento-grid { grid-template-columns: 1fr; grid-template-rows: auto; height: auto; }
+    .bento-card { height: 360px; }
+    .bento-card-main, .bento-card-secondary, .bento-card-sm1, .bento-card-sm2 { grid-column: 1; grid-row: auto; }
+  }
+  @media (max-width: 768px) {
+    .hero-content { padding: 100px 24px 200px; }
+    .hero h1 { font-size: 2.4rem; }
+    .hero-stats-inner { flex-direction: column; }
+    .stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .why-grid { grid-template-columns: 1fr; }
+    .metrics-stack { grid-template-columns: 1fr 1fr; }
+    .metrics-stack > :nth-child(2) { margin-top: 0; }
+    .metrics-stack > :nth-child(4) { margin-top: 0; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .process-steps::before { display: none; }
+    .products-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+    table { font-size: 0.82rem; }
+    thead th, tbody td { padding: 14px 16px; }
+    .bento-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .cta-content { padding: 48px 24px; }
+    .cta-band { margin: 0 24px; }
+    .hero-stats { padding: 0 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="closeMobile()">✕</button>
+  <a href="#" onclick="closeMobile()">Úvod</a>
+  <a href="#services" onclick="closeMobile()">Dřevoprodej</a>
+  <a href="#roofs" onclick="closeMobile()">Střechy</a>
+  <a href="#pricelist" onclick="closeMobile()">Ceník</a>
+  <a href="#contact" onclick="closeMobile()">Kontakt</a>
+</div>
+
+<!-- Navigation -->
+<nav id="mainNav">
+  <a class="nav-logo" href="#">Greza<span>.</span>cz</a>
+  <div class="nav-links">
+    <a href="#" class="active">Úvod</a>
+    <a href="#services">Dřevoprodej</a>
+    <a href="#roofs">Střechy</a>
+    <a href="#pricelist">Ceník</a>
+    <a href="#contact">Kontakt</a>
+  </div>
+  <button class="nav-cta" onclick="scrollToContact()">Poptávka</button>
+  <button class="hamburger" onclick="openMobile()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-img"></div>
+  <div class="hero-gradient"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">Tradiční řemeslo · Prostějov · od r. 2008</span>
+    </div>
+    <h1>Stavební <em>řezivo</em>&nbsp;a střechy na klíč.</h1>
+    <p class="hero-sub">Dodáváme výběrové smrkové a jedlové řezivo přímo ze skladu. Realizujeme kompletní střechy od tesařských prací po klempíře — v Olomouckém kraji.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="scrollToContact()">
+        ✉ Poptat realizaci
+      </button>
+      <button class="btn-ghost" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+        Naše nabídka →
+      </button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stats-inner">
+      <div class="stat">
+        <div class="stat-num">16+</div>
+        <div class="stat-label">Let na trhu</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">450+</div>
+        <div class="stat-label">Realizovaných střech</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">24h</div>
+        <div class="stat-label">Cenová nabídka</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Garance kvality</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Bento -->
+<div class="bento" id="services">
+  <div class="bento-inner">
+    <div class="bento-header">
+      <div>
+        <div class="section-eyebrow">
+          <div class="section-eyebrow-line"></div>
+          <span class="section-eyebrow-text">Komplexní řešení</span>
+        </div>
+        <h2 class="display">Vše pro vaši<br><em>stavbu</em> pod jednou střechou.</h2>
+      </div>
+      <a class="bento-header-right" href="#services">Prohlédnout všechny služby →</a>
+    </div>
+    <div class="bento-grid">
+      <!-- Main: Dřevoprodej -->
+      <div class="bento-card bento-card-main reveal">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-sV-RPSu2Sjs1KwpG8r5XiNjDYPwZSpS7qECDpUBewYYM8yFkbAjucd8lids1TsTQktpUbe7v4lPwJsuI0tkYq25vB_ySUzj5PBpuNp-E95yEGShJSk6MM7rbELj0cVlvWTMvALT660LBPrMEv_buk0REZGPMZHeV-tpIpKUM38GDbe-P1kmHgvta9pHFj5BWKtwXSnt-vOWdizZqcOdaWSNXCVuyQlGNhebCUdH1iyfRmnbx9MJwvo9kGHcs3iF3BfbTEKovEc_" alt="Stavební řezivo">
+        <div class="bento-overlay"></div>
+        <div class="bento-content">
+          <div class="bento-chips">
+            <span class="chip">Stavební řezivo</span>
+            <span class="chip">Palubky</span>
+            <span class="chip">OSB desky</span>
+          </div>
+          <h3>Dřevoprodej</h3>
+          <p>Hranoly, fošny, prkna a latě z certifikovaného jehličnatého dřeva SM/JD. Vše skladem — připraveno k okamžitému odběru.</p>
+          <a class="bento-cta" href="#pricelist">Zobrazit ceník →</a>
+        </div>
+      </div>
+
+      <!-- Secondary: Střechy -->
+      <div class="bento-card bento-card-secondary reveal reveal-delay-1">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4maFOCdKqt7_9tzyeEAcwfB-o380f6q3Xcf8ikKLgPnqv1ovhA8_mEumiZiB4YWo_myei396lehms56efjtN-HJusTjdPMA3vpA89CjDgizFT5S7HcaCmrjQE9xhwRH_zxRcqLlpchIvqTmQ7b52uEscCtdh3PL_jEd0IXPd8uU2gxD3-cISrDFmURlWSxMoC50An927TwIvNCp2WGbVVMPi88y4JBygmnEc8hVVOdBVTjakuA94wa6VuqtLhrn578VtINwIgHUTx" alt="Realizace střech">
+        <div class="bento-overlay"></div>
+        <div class="bento-content">
+          <div class="bento-chips">
+            <span class="chip">Tesařství</span>
+            <span class="chip">Pokrývačství</span>
+          </div>
+          <h3>Střechy na klíč</h3>
+          <p>Kompletní realizace od krovů po klempíře. Rekonstrukce i novostavby se zárukou.</p>
+          <a class="bento-cta" href="#contact" id="roofs">Naše realizace →</a>
+        </div>
+      </div>
+
+      <!-- Small 1 -->
+      <div class="bento-card bento-card-sm1 reveal reveal-delay-2">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBa0tmfNyYJSeEjlkxfl6Z_QPIG2o8o0Q1HlN-Tp6ScDV5mQDS8dRZc7sgpW8ON6-iv_KeNZTZ4nfyfR1fTsWk-WttsB0kx6-PcGn1CH2GwD-_cRZB_F7cYfRjtP4RS9r2By85jyheXI0WfcMDUbiyKXGFzhPUcTs3GMxlB9iWpriUBJC97Ntvf9dmx0lDz0GG7D0oVYA1BaCaQjosMwov5QVa0xaEWpQEgTNaU-X4buPuu4NFKC5EvImM21SRmgEDZ-VjjWEqUdghA" alt="Střešní latě">
+        <div class="bento-overlay"></div>
+        <div class="bento-content">
+          <h3>Střešní Latě</h3>
+          <p>Impregnované i přírodní — vše skladem.</p>
+        </div>
+      </div>
+
+      <!-- Small 2 -->
+      <div class="bento-card bento-card-sm2 reveal reveal-delay-3">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBa1ehRxg94VLEdNaUk9Ma6W7YPx5ljMbOuGvDe_SItc3EtPBvGZNKti4ps01qimtz19C0GdOxE_tNEVlwMMnfOktLtezOnHdO-CLY4W3WDE386pFOu_aFAdDPHl599td5adtL6RTj-xH7MfjOYrBBk6L9iE76uiQyj2hq0tNmdQMeUDz6kq1Zay2TUR_LKZIRqbTDxXyotVN2MZgsfZp0CGbcoCI87oRrtYC7zdAiqiQ4OcQsEnoW-dBdNTnCIfMJows1nZ3XbCr48" alt="Palubky">
+        <div class="bento-overlay"></div>
+        <div class="bento-content">
+          <h3>Palubky & Podlahy</h3>
+          <p>Obkladové i podlahové — pro interiér i exteriér.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Why Us -->
+<section class="why section" id="about">
+  <div class="why-grid">
+    <div class="why-text">
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <span class="section-eyebrow-text">Proč Greza s.r.o.</span>
+      </div>
+      <h2 class="display reveal">Postaveno na pevných základech a <em>dlouholeté zkušenosti</em>.</h2>
+      <div class="why-features" style="margin-top:40px;">
+        <div class="feature-item reveal reveal-delay-1">
+          <div class="feature-icon">🌲</div>
+          <div>
+            <h4>Certifikované SM/JD dřevo</h4>
+            <p>Naše řezivo pochází z udržitelných zdrojů. Smrk a jedle jsou ideální pro české klima — pevné, pružné, trvanlivé.</p>
+          </div>
+        </div>
+        <div class="feature-item reveal reveal-delay-2">
+          <div class="feature-icon">🏗</div>
+          <div>
+            <h4>Stovky realizovaných projektů</h4>
+            <p>Od přístřešků po rozsáhlé průmyslové střechy. Za 16 let jsme získali hluboké know-how v celém Olomouckém kraji.</p>
+          </div>
+        </div>
+        <div class="feature-item reveal reveal-delay-3">
+          <div class="feature-icon">⚡</div>
+          <div>
+            <h4>Cenová nabídka do 24 hodin</h4>
+            <p>Poptejte online nebo telefonicky. Vaši situaci posoudíme rychle a zašleme konkrétní nabídku bez závazků.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual">
+      <div class="metrics-stack">
+        <div class="metric-card reveal">
+          <div class="metric-num">16+</div>
+          <div class="metric-label">Let zkušeností</div>
+        </div>
+        <div class="metric-card accent-card reveal reveal-delay-1">
+          <div class="metric-num">450+</div>
+          <div class="metric-label">Realizací střech</div>
+        </div>
+        <div class="metric-card dark-card reveal reveal-delay-2">
+          <div class="metric-num">100%</div>
+          <div class="metric-label">Garance kvality</div>
+        </div>
+        <div class="metric-card reveal reveal-delay-3">
+          <div class="metric-num">24h</div>
+          <div class="metric-label">Cenová nabídka</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Price List -->
+<section class="products" id="pricelist">
+  <div class="products-inner">
+    <div class="products-header">
+      <div>
+        <div class="section-eyebrow">
+          <div class="section-eyebrow-line"></div>
+          <span class="section-eyebrow-text">Orientační ceník</span>
+        </div>
+        <h2 class="display reveal">Ceník řeziva<br>a materiálů.</h2>
+      </div>
+      <button class="btn-primary reveal" style="align-self:flex-end;">
+        ⬇ Stáhnout kompletní ceník
+      </button>
+    </div>
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>Materiál</th>
+            <th>Rozměr</th>
+            <th>Dřevina</th>
+            <th>Dostupnost</th>
+            <th>Cena</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Hranol konstrukční</td>
+            <td>80×80 – 200×200 mm</td>
+            <td>SM/JD</td>
+            <td><span class="badge badge-green">Skladem</span></td>
+            <td class="price-cell">od 9 500 Kč/m³</td>
+          </tr>
+          <tr>
+            <td>Fošna</td>
+            <td>25–50 × 100–200 mm</td>
+            <td>SM</td>
+            <td><span class="badge badge-green">Skladem</span></td>
+            <td class="price-cell">od 7 800 Kč/m³</td>
+          </tr>
+          <tr>
+            <td>Prkno</td>
+            <td>20–38 × 100–200 mm</td>
+            <td>SM/JD</td>
+            <td><span class="badge badge-green">Skladem</span></td>
+            <td class="price-cell">od 7 200 Kč/m³</td>
+          </tr>
+          <tr>
+            <td>Střešní lať impreg.</td>
+            <td>40×60 mm / 5m</td>
+            <td>SM</td>
+            <td><span class="badge badge-green">Skladem</span></td>
+            <td class="price-cell">od 28 Kč/bm</td>
+          </tr>
+          <tr>
+            <td>Palubka profilovaná</td>
+            <td>19×96 mm / 3–6m</td>
+            <td>SM</td>
+            <td><span class="badge badge-green">Skladem</span></td>
+            <td class="price-cell">od 320 Kč/m²</td>
+          </tr>
+          <tr>
+            <td>OSB deska 3</td>
+            <td>9 / 12 / 15 / 18 mm</td>
+            <td>—</td>
+            <td><span class="badge badge-green">Skladem</span></td>
+            <td class="price-cell">od 290 Kč/ks</td>
+          </tr>
+          <tr>
+            <td>Krokev</td>
+            <td>80×160 – 100×200 mm</td>
+            <td>SM/JD</td>
+            <td><span class="badge badge-warm">Na objednávku</span></td>
+            <td class="price-cell">od 10 200 Kč/m³</td>
+          </tr>
+          <tr>
+            <td>Tesařská vazba (krov)</td>
+            <td>Dle projektu</td>
+            <td>SM/JD</td>
+            <td><span class="badge badge-warm">Na objednávku</span></td>
+            <td class="price-cell">Dle rozměru</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:16px; font-size:0.8rem; color:var(--outline);">* Ceny jsou orientační bez DPH. Přesnou nabídku zašleme do 24 hodin na základě vaší poptávky.</p>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="process section">
+  <div class="section-eyebrow">
+    <div class="section-eyebrow-line"></div>
+    <span class="section-eyebrow-text">Jak to funguje</span>
+  </div>
+  <h2 class="display reveal">Jednoducho od poptávky<br>po <em>předání stavby</em>.</h2>
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-num">01</div>
+      <div class="step-title">Poptávka</div>
+      <p class="step-desc">Vyplňte formulář nebo zavolejte. Sdělte nám typ a rozsah projektu — materiál nebo realizace střechy.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-1">
+      <div class="step-num">02</div>
+      <div class="step-title">Cenová nabídka</div>
+      <p class="step-desc">Do 24 hodin obdržíte konkrétní a nezávaznou nabídku se specifikacemi materiálů i prací.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-2">
+      <div class="step-num">03</div>
+      <div class="step-title">Realizace</div>
+      <p class="step-desc">Naši tesaři a pokrývači pracují přesně a spolehlivě. Průběžně vás informujeme o stavu zakázky.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-3">
+      <div class="step-num">04</div>
+      <div class="step-title">Předání</div>
+      <p class="step-desc">Hotové dílo předáme s dokumentací a zárukou. Střecha připravena chránit vás na desetiletí.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Band -->
+<div style="padding: 0 0 120px;">
+  <div class="cta-band" id="contact">
+    <div class="cta-bg"></div>
+    <div class="cta-content">
+      <div class="cta-text">
+        <h2>Začněte stavět s profesionály z Prostějova.</h2>
+        <p>Zdarma pro vás vypracujeme nezávaznou cenovou nabídku na materiál nebo celou střechu — do 24 hodin.</p>
+      </div>
+      <div class="cta-actions">
+        <button class="btn-white">✉ Chci cenovou nabídku</button>
+        <button class="btn-outline-white">📞 +420 123 456 789</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Greza<span>.cz</span></div>
+      <p class="footer-tagline">Specialista na stavební řezivo a střechy na klíč v Prostějově a okolí. Tradice, kvalita a osobní přístup od roku 2008.</p>
+      <div class="footer-contacts">
+        <div class="footer-contact-item"><strong>Kojetínská 1435/2, 796 01 Prostějov</strong></div>
+        <div class="footer-contact-item"><strong>+420 123 456 789</strong></div>
+        <div class="footer-contact-item">info@greza.cz</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Služby</div>
+      <div class="footer-links">
+        <a href="#services">Dřevoprodej</a>
+        <a href="#roofs">Střechy na klíč</a>
+        <a href="#services">Tesařské práce</a>
+        <a href="#services">Střešní krytiny</a>
+        <a href="#services">Klempířství</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Společnost</div>
+      <div class="footer-links">
+        <a href="#about">O nás</a>
+        <a href="#services">Realizace</a>
+        <a href="#pricelist">Ceník</a>
+        <a href="#contact">Kontakt</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Provozní doba</div>
+      <div class="footer-address">
+        Pondělí – Pátek<br>
+        <strong style="color:#fff;">7:00 – 17:00</strong><br><br>
+        Sobota<br>
+        <strong style="color:#fff;">8:00 – 12:00</strong><br><br>
+        Neděle<br>
+        Zavřeno
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Greza s.r.o. — Stavební řezivo a střechy Prostějov</span>
+    <div style="display:flex;gap:24px;">
+      <a href="#">Ochrana soukromí</a>
+      <a href="#">Obchodní podmínky</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Nav scroll effect
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 60
+      ? 'rgba(250,250,243,0.96)'
+      : 'rgba(250,250,243,0.78)';
+  });
+
+  // Mobile nav
+  function openMobile() { document.getElementById('mobileNav').classList.add('open'); }
+  function closeMobile() { document.getElementById('mobileNav').classList.remove('open'); }
+  function scrollToContact() {
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
